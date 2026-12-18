@@ -1,0 +1,49 @@
+# Installed packages, generated output and test reports
+node_modules/
+build/
+dist/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.eslintcache
+.cache/
+.vite/
+playwright-report/
+test-results/
+
+# Local settings, credentials and previews
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+.mail-preview/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+.tmp/
+.temp/
+*.pid
+*.pid.lock
+*.swp
+*.swo
+*~
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+/nul
+
+# Database backups and Node diagnostics
+*.dump
+*.backup
+*.sql.gz
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
