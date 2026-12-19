@@ -24,6 +24,7 @@
     "db:migrate": "node --env-file=.env.migrate node_modules/prisma/build/index.js migrate deploy",
     "db:test": "node --env-file=.env.test.migrate node_modules/prisma/build/index.js migrate deploy",
     "admin": "node --env-file=.env.migrate scripts/admin.cjs",
+    "db:reading": "node --env-file=.env scripts/reading.cjs",
     "db:setup": "node scripts/setup-local.cjs"
   },
   "dependencies": {

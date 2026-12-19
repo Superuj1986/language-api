@@ -4,6 +4,14 @@ The API stores learner accounts and decides who can access protected information
 
 ## Unreleased
 
+### 2026-12-18 · Phase 2 · Reading pilot ready for local review
+
+**What changed.** Editors and admins can publish immutable Reading revisions. Learners can resume saved answers, submit and retrieve their own scored reviews. The server releases solutions only after submission.
+
+**Impact.** Apply the [Reading migration and seed](README.md#ielts-reading-pilot) before starting the matching CMS. The local development and test databases have been migrated.
+
+**Evidence.** Local API checks covered ownership, invalid content, concurrent submissions, stale writes, hidden solutions and earlier scores after republication. Production load testing remains open.
+
 ### 2026-12-18 · First repository snapshot
 
 The initial checkout includes source, lockfile, tests and setup documentation. Local credentials, dependency folders, generated output and editor settings stay outside version control.
@@ -24,4 +32,4 @@ Established a health endpoint, environment loading and automated checks. Removed
 
 ## Next milestone
 
-Support publishing a Reading passage, saving learner answers and scoring a submitted attempt. Keep answer keys private until submission. See the [contribution guide](CONTRIBUTING.md) for how to record future changes.
+Expand Reading question formats, timed practice and targeted review. See the [contribution guide](CONTRIBUTING.md) for how to record future changes.

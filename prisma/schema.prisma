@@ -21,6 +21,7 @@ model User {
   passwordHash String
   role         Role           @default(LEARNER)
   createdAt    DateTime       @default(now())
+  attempts     Attempt[]
   sessions     Session[]
   reset        PasswordReset?
 }
@@ -40,4 +41,105 @@ model PasswordReset {
   userId    String   @unique @db.Uuid
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   expiresAt DateTime
+}
+
+model ReadingTest {
+  id        String     @id @default(uuid()) @db.Uuid
+  draft     Json
+  version   Int        @default(1)
+  updatedAt DateTime   @updatedAt
+  revisions Revision[]
+}
+
+model Revision {
+  id          String      @id @default(uuid()) @db.Uuid
+  testId      String      @db.Uuid
+  test        ReadingTest @relation(fields: [testId], references: [id], onDelete: Cascade)
+  version     Int
+  title       String
+  lesson      String
+  publishedAt DateTime    @default(now())
+  sections    Section[]
+  attempts    Attempt[]
+
+  @@unique([testId, version])
+}
+
+model Section {
+  id         String    @id @default(uuid()) @db.Uuid
+  revisionId String    @db.Uuid
+  revision   Revision  @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  position   Int
+  passages   Passage[]
+
+  @@unique([revisionId, position])
+}
+
+model Passage {
+  id        String          @id @default(uuid()) @db.Uuid
+  sectionId String          @db.Uuid
+  section   Section         @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  position  Int
+  text      String
+  groups    QuestionGroup[]
+
+  @@unique([sectionId, position])
+}
+
+model QuestionGroup {
+  id        String     @id @default(uuid()) @db.Uuid
+  passageId String     @db.Uuid
+  passage   Passage    @relation(fields: [passageId], references: [id], onDelete: Cascade)
+  position  Int
+  kind      String
+  questions Question[]
+
+  @@unique([passageId, position])
+}
+
+model Question {
+  id       String        @id @default(uuid()) @db.Uuid
+  groupId  String        @db.Uuid
+  group    QuestionGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  position Int
+  prompt   String
+  choices  String[]
+  solution Solution?
+  answers  Answer[]
+
+  @@unique([groupId, position])
+}
+
+model Solution {
+  questionId  String   @id @db.Uuid
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  correct     Int
+  explanation String
+  evidence    String
+}
+
+model Attempt {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revisionId  String    @db.Uuid
+  revision    Revision  @relation(fields: [revisionId], references: [id])
+  startedAt   DateTime  @default(now())
+  submittedAt DateTime?
+  version     Int       @default(0)
+  score       Int?
+  policy      Int       @default(1)
+  answers     Answer[]
+
+  @@index([userId, startedAt])
+}
+
+model Answer {
+  attemptId  String   @db.Uuid
+  attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId String   @db.Uuid
+  question   Question @relation(fields: [questionId], references: [id])
+  choice     Int
+
+  @@id([attemptId, questionId])
 }

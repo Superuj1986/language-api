@@ -1,0 +1,79 @@
+{
+  "title": "The station garden",
+  "lesson": "Find the evidence before you choose. Scan for a name, date or idea from the question. Read the sentences around it and look for the same meaning in different words.\n\nFor True / False / Not Given, ask what the passage proves. Choose True if it agrees, False if it contradicts the statement, and Not Given if there is too little information. Watch for words like “only” and “all”.",
+  "passage": "When the small town of Linton reopened its old station, the first visitors carried spades instead of suitcases. The last train had left in 1984. For years, the empty platforms had collected weeds. In 2019 a group of neighbours proposed a garden where residents could learn to grow vegetables. The council agreed to lend the site for five years.\n\nThe gardeners faced an unexpected problem. Tests showed that the soil beside the tracks contained traces of industrial waste. Rather than remove it, volunteers built deep wooden boxes and filled them with clean soil from a nearby farm. They left the station clock in place. Its shadow helped them decide where to plant crops that needed protection from the afternoon sun.\n\nAt first the garden opened only on Saturdays. After a survey of local shift workers, the organisers added a Wednesday evening session. Attendance doubled during the next three months, although the organisers could not tell how much of the increase was due to warmer weather.\n\nToday, visitors may take home a small share of the harvest. The rest goes to a community kitchen across the square. In return, the kitchen offers a monthly class in making soup from seasonal vegetables.",
+  "questions": [
+    {
+      "prompt": "Why did the neighbours propose a garden?",
+      "kind": "choice",
+      "choices": [
+        "To supply a shop",
+        "To teach local people how to grow food",
+        "To restore a railway service"
+      ],
+      "correct": 1,
+      "evidence": "a garden where residents could learn to grow vegetables",
+      "explanation": "Learning to grow vegetables is the purpose of the proposal. The railway had closed."
+    },
+    {
+      "prompt": "Why were the wooden boxes needed?",
+      "kind": "choice",
+      "choices": [
+        "The ground was contaminated",
+        "The plants needed shade",
+        "The site was too small"
+      ],
+      "correct": 0,
+      "evidence": "the soil beside the tracks contained traces of industrial waste",
+      "explanation": "The boxes separated clean soil from polluted ground."
+    },
+    {
+      "prompt": "What did the gardeners use to plan the position of some crops?",
+      "kind": "choice",
+      "choices": [
+        "A map of the station",
+        "Advice from the kitchen",
+        "The shadow of the clock"
+      ],
+      "correct": 2,
+      "evidence": "Its shadow helped them decide where to plant crops",
+      "explanation": "The previous sentence identifies the clock. Its shadow showed which areas would be shaded."
+    },
+    {
+      "prompt": "The council initially offered the site for five years.",
+      "kind": "tfng",
+      "choices": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "correct": 0,
+      "evidence": "The council agreed to lend the site for five years.",
+      "explanation": "The statement matches the length of the original agreement."
+    },
+    {
+      "prompt": "The organisers were certain that the new session accounted for all of the increase in visitors.",
+      "kind": "tfng",
+      "choices": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "correct": 1,
+      "evidence": "the organisers could not tell how much of the increase was due to warmer weather",
+      "explanation": "They acknowledged another possible cause, contradicting the claim of certainty."
+    },
+    {
+      "prompt": "The kitchen charges a fee for its classes.",
+      "kind": "tfng",
+      "choices": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "correct": 2,
+      "evidence": "the kitchen offers a monthly class in making soup from seasonal vegetables",
+      "explanation": "The text tells us the topic and frequency. It says nothing about the cost to participants."
+    }
+  ]
+}

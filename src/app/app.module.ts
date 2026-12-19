@@ -1,3 +1,5 @@
+import { TestsModule } from '../modules/tests/tests.module';
+import { AttemptsModule } from '../modules/attempts/attempts.module';
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
@@ -10,6 +12,8 @@ import { AuthModule } from '../modules/auth/auth.module';
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 30 }]),
     AuthModule,
     UserModule,
+    TestsModule,
+    AttemptsModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

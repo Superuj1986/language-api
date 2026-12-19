@@ -91,6 +91,24 @@ Send JSON for POST requests. Successful responses wrap data with statusCode and 
 
 Passwords use salted scrypt. Only token digests are persisted in PostgreSQL. The account role is read on every authenticated request.
 
+## IELTS Reading pilot
+
+Run `npm run db:generate`, `npm run db:test` and `npm run db:migrate` after installing dependencies. Migration 202612180001_reading adds the content and attempt tables alongside existing accounts. Run `npm run build` then `npm run db:reading` once to publish [The station garden](prisma/reading.json) locally. Repeating the seed preserves subsequent edits. Start the matching API before the CMS. Back up the database before deployment. On rollback, restore the previous apps together and leave these additive tables intact to retain work.
+
+| Route | Contract |
+| --- | --- |
+| GET /tests | Public latest published lessons with id, title and lesson. |
+| GET /tests/drafts and /tests/drafts/:id | Editors and admins only. List draft metadata or retrieve id, version and draft. |
+| POST /tests/drafts | Create a draft using the [sample payload](prisma/reading.json). Question order follows array order. Each choice index starts at zero. Use -1 for a missing key in a draft. |
+| POST /tests/drafts/:id | Replace the draft with {version, draft}. A stale version returns 409. |
+| POST /tests/drafts/:id/publish | Send {version}. Validate the lesson, passage, questions, options, keys, explanations and exact quotes. Return a revision id. Repeating this version returns the same id. |
+| POST /attempts | Send {testId}. Start or resume the signed-in user's open attempt on the latest published revision. Returns {id}. |
+| GET /attempts and /attempts/:id | Own history or a single attempt with version, timestamps, passages, questions and choices. Only submitted attempts include keys, explanations and evidence. Another user's attempt returns 404. |
+| POST /attempts/:id/answers | Send {questionId, choice, version}. Save one answer in PostgreSQL and return the incremented version. A stale or finalized write returns 409. |
+| POST /attempts/:id/submit | Send {version}. Finalize atomically and return id, score and submittedAt. Repeating a submission returns its stored result. |
+
+Scoring policy 1 awards one mark per correct answer. Incorrect and omitted answers earn zero. Attempts retain the revision they started on. Published records are insert-only for the app role. Resume older revisions from My progress. No Redis process is required.
+
 ## Before public deployment
 
 Replace development mail preview with SMTP. Recovery returns 503 outside preview mode until delivery is configured. Set NODE_ENV=production for Secure cookies and use HTTPS. Configure per-client throttling behind the CMS proxy before scaling beyond local development. Schedule cleanup of expired sessions and local previews. No Redis dependency is required for Phase 1.
